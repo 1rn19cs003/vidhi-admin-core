@@ -15,6 +15,12 @@ export function TableSearch({
   onSearch: (text: string) => void;
 }) {
   const [draft, setDraft] = useState(value);
+  const [seen, setSeen] = useState(value);
+  // The page can clear the search too, for example to show a row that was just added
+  if (value !== seen) {
+    setSeen(value);
+    if (value !== draft.trim()) setDraft(value);
+  }
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
