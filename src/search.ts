@@ -10,7 +10,7 @@ export function matches(query: string, ...fields: Array<string | number | null |
 }
 
 /** What to type for a phone number: people who see masked ones cannot search by any other part. */
-export const phoneHint = (seesPhones: boolean) => (seesPhones ? 'phone number' : 'last 4 digits of phone');
+export const phoneHint = (seesPhones: boolean) => (seesPhones ? 'phone number' : 'last 4 phone digits');
 
 /** Adds the search text to a request, when there is any. */
 export const withSearch = (path: string, q: string) =>
