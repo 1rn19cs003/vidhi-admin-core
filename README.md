@@ -6,6 +6,7 @@ Shared screens and server client for Vidhi staff websites. The admin site and an
 
 - **Building blocks:** `Button`, `Input`, `Select`, `Badge`, `Alert`, `Pagination`, `ConfirmModal`, loading skeletons
 - **Words:** `StatusPill` and `PageGuide`, which show codes in plain words, and `plainWords`
+- **Tables:** `TableHeader`, with the title on the left and the search box at the far right, and `matches`, `withSearch` and `useLatest` for the search itself
 - **Server:** `createApiClient`, which keeps the session alive and passes on the server's own error messages
 
 Pages, menus, roles and the words themselves stay in each app.

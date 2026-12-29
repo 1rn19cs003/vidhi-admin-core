@@ -1,6 +1,6 @@
 {
   "name": "vidhi-admin-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared screens and server client for Vidhi staff websites.",
   "type": "module",
   "private": true,

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { ApiError, ConfirmModal, createApiClient, PageGuide, plainWords, StatusPill, StatusWords } from '../src/index.js';
+import { ApiError, ConfirmModal, createApiClient, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, withSearch } from '../src/index.js';
 
 const words: StatusWords = { ACTIVE: { label: 'Live', tone: 'good', meaning: 'Customers can book.' } };
 
@@ -16,6 +16,29 @@ it('keeps the guide hidden until it is clicked, and leaves it out when there is 
   expect(html).toContain('aria-expanded="false"');
   expect(html).not.toContain('Customers can book.');
   expect(renderToStaticMarkup(<PageGuide words={words} />)).toBe('');
+});
+
+it('puts the search box after the title and says what can be searched', () => {
+  const html = renderToStaticMarkup(
+    <TableHeader searchBy="name or phone number" value="" onSearch={() => {}}>
+      Customers
+    </TableHeader>,
+  );
+  expect(html).toContain('placeholder="Search by name or phone number"');
+  expect(html.indexOf('Customers')).toBeLessThan(html.indexOf('role="searchbox"'));
+  expect(withSearch('/customers?cityId=1', 'A & B')).toBe('/customers?cityId=1&q=A+%26+B');
+  expect(withSearch('/customers', '')).toBe('/customers');
+});
+
+it('finds rows by every word typed, and by phone number', () => {
+  const row = ['Lakshmi Rao', '+91******3210'];
+  expect(matches('rao lak', ...row)).toBe(true);
+  expect(matches('lakshmi iyer', ...row)).toBe(false);
+  expect(matches('3210', ...row)).toBe(true);
+  expect(matches('98765 43210', ...row)).toBe(true);
+  expect(matches('98765 43211', ...row)).toBe(false);
+  expect(matches('+91 98765 43210', '+919876543210')).toBe(true);
+  expect(matches('', ...row)).toBe(true);
 });
 
 it('does not confirm until a required reason is given', () => {
