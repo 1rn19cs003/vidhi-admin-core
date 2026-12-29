@@ -1,9 +1,16 @@
 {
   "name": "vidhi-admin-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared screens and server client for Vidhi staff websites.",
   "type": "module",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1rn19cs003/vidhi-admin-core.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "exports": {
     ".": {
@@ -12,8 +19,13 @@
     }
   },
   "types": "./dist/index.d.ts",
-  "files": ["dist", "CHANGELOG.md"],
-  "engines": { "node": ">=22" },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "check": "tsc --noEmit",

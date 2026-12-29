@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { ApiError, ConfirmModal, createApiClient, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, withSearch } from '../src/index.js';
+import { AccentProvider, ApiError, ConfirmModal, createApiClient, FormModal, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, withSearch } from '../src/index.js';
 
 const words: StatusWords = { ACTIVE: { label: 'Live', tone: 'good', meaning: 'Customers can book.' } };
 
@@ -28,6 +28,34 @@ it('puts the search box after the title and says what can be searched', () => {
   expect(html.indexOf('Customers')).toBeLessThan(html.indexOf('role="searchbox"'));
   expect(withSearch('/customers?cityId=1', 'A & B')).toBe('/customers?cityId=1&q=A+%26+B');
   expect(withSearch('/customers', '')).toBe('/customers');
+});
+
+it('shows the add button after the search box, in the colour of the app', () => {
+  const header = (add: { label: string; onClick: () => void } | false) =>
+    renderToStaticMarkup(
+      <AccentProvider className="bg-teal-600">
+        <TableHeader searchBy="name" value="" onSearch={() => {}} add={add}>
+          Staff
+        </TableHeader>
+      </AccentProvider>,
+    );
+  const html = header({ label: 'Add staff', onClick: () => {} });
+  expect(html.indexOf('role="searchbox"')).toBeLessThan(html.indexOf('+ Add staff'));
+  expect(html).toContain('bg-teal-600');
+  expect(header(false)).not.toContain('+ ');
+});
+
+it('cannot send a pop-up form that is not ready or already being sent', () => {
+  const form = (props: { ready?: boolean; busy?: boolean; error?: string }) =>
+    renderToStaticMarkup(
+      <FormModal title="Add staff" note="Shows in Staff access." submitLabel="Add" onSubmit={() => {}} onClose={() => {}} {...props}>
+        <input />
+      </FormModal>,
+    );
+  expect(form({})).not.toContain('disabled=""');
+  expect(form({ ready: false })).toMatch(/type="submit"[^>]*disabled=""|disabled=""[^>]*type="submit"/);
+  expect(form({ busy: true })).toContain('Saving...');
+  expect(form({ error: 'Wrong number' })).toContain('Wrong number');
 });
 
 it('finds rows by every word typed, and by phone number', () => {
