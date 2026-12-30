@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { AccentProvider, ApiError, ConfirmModal, createApiClient, FormModal, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, withSearch } from '../src/index.js';
+import { AccentProvider, ApiError, Avatar, ConfirmModal, createApiClient, FormModal, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, VerifiedTick, withSearch } from '../src/index.js';
 
 const words: StatusWords = { ACTIVE: { label: 'Live', tone: 'good', meaning: 'Customers can book.' } };
 
@@ -16,6 +16,15 @@ it('keeps the guide hidden until it is clicked, and leaves it out when there is 
   expect(html).toContain('aria-expanded="false"');
   expect(html).not.toContain('Customers can book.');
   expect(renderToStaticMarkup(<PageGuide words={words} />)).toBe('');
+});
+
+it('shows the photo, or the first letters of the name without one', () => {
+  expect(renderToStaticMarkup(<Avatar name="Ganesh K Bhat" src="blob:1" />)).toContain('src="blob:1"');
+  const none = renderToStaticMarkup(<Avatar name="Ganesh K Bhat" src={null} />);
+  expect(none).toContain('>GB<');
+  expect(none).not.toContain('<img');
+  expect(renderToStaticMarkup(<Avatar name=" " />)).toContain('>?<');
+  expect(renderToStaticMarkup(<VerifiedTick label="Papers checked" />)).toContain('aria-label="Papers checked"');
 });
 
 it('puts the search box after the title and says what can be searched', () => {
