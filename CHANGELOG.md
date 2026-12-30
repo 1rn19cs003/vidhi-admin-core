@@ -1,3 +1,7 @@
+## 0.3.1
+
+No code changes. The first version published by GitHub Actions.
+
 ## 0.3.0
 
 The first version on npm. Adds `FormModal`, a button in `TableHeader` that adds to its table, and `AccentProvider` for the app's own colour. A search box is emptied when the page clears its search.

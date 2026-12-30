@@ -1,6 +1,6 @@
 {
   "name": "vidhi-admin-core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Shared screens and server client for Vidhi staff websites.",
   "type": "module",
   "license": "MIT",

@@ -44,4 +44,11 @@ npm run check
 npm run build
 ```
 
-For each release, raise the version in `package.json` and add a line to `CHANGELOG.md`. Until version 1, a change that breaks an app raises the middle number.
+To release, raise the version with `npm version 0.3.2 --no-git-tag-version`, add a line to `CHANGELOG.md` and push to `main`. Then push a tag with the same number, and GitHub Actions tests and publishes it:
+
+```
+git tag v0.3.2
+git push origin v0.3.2
+```
+
+Until version 1, a change that breaks an app raises the middle number.
