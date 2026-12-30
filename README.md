@@ -7,6 +7,7 @@ Shared screens and server client for Vidhi staff websites. The admin site and an
 - **Building blocks:** `Button`, `Input`, `Select`, `Badge`, `Alert`, `Pagination`, `ConfirmModal`, loading skeletons
 - **Forms:** `FormModal`, a form in a pop-up that says which table the result shows up in
 - **Words:** `StatusPill` and `PageGuide`, which show codes in plain words, and `plainWords`
+- **People:** `Avatar`, a photo or the first letters of the name, and `VerifiedTick`
 - **Tables:** `TableHeader`, with the title and filters on the left, then the search box, then the button that adds to that table, and `matches`, `withSearch` and `useLatest` for the search itself
 - **Server:** `createApiClient`, which keeps the session alive and passes on the server's own error messages
 

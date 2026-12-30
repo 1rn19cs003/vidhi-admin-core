@@ -1,3 +1,7 @@
+## 0.4.0
+
+Adds `Avatar`, a person's photo in a circle with the first letters of their name when there is none, and `VerifiedTick`, a small green tick.
+
 ## 0.3.1
 
 No code changes. The first version published by GitHub Actions.
