@@ -1,3 +1,7 @@
+## 0.5.0
+
+`Pagination` stays at the bottom of its box and says "Showing 0 of 0" under an empty table. Adds `usePages`, which splits a list that is already loaded into pages.
+
 ## 0.4.0
 
 Adds `Avatar`, a person's photo in a circle with the first letters of their name when there is none, and `VerifiedTick`, a small green tick.

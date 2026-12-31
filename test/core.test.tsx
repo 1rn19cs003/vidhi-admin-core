@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { AccentProvider, ApiError, Avatar, ConfirmModal, createApiClient, FormModal, matches, PageGuide, plainWords, StatusPill, StatusWords, TableHeader, VerifiedTick, withSearch } from '../src/index.js';
+import { AccentProvider, ApiError, Avatar, ConfirmModal, createApiClient, FormModal, matches, PageGuide, Pagination, plainWords, StatusPill, StatusWords, TableHeader, usePages, VerifiedTick, withSearch } from '../src/index.js';
 
 const words: StatusWords = { ACTIVE: { label: 'Live', tone: 'good', meaning: 'Customers can book.' } };
 
@@ -133,4 +133,21 @@ it('passes on the server’s own message, and copes with an answer that is not J
   await expect(newClient().fetch('/a')).rejects.toEqual(new ApiError('Name is required, Phone is required', 400));
   vi.stubGlobal('fetch', async () => new Response('<html>', { status: 502 }));
   await expect(newClient().fetch('/a')).rejects.toThrow('HTTP 502');
+});
+
+it('says how many rows there are, also when there are none', () => {
+  function List({ count }: { count: number }) {
+    const pages = usePages(Array.from({ length: count }, (_, i) => i), 'pujas');
+    return (
+      <>
+        <p>rows:{pages.rows.length}</p>
+        <Pagination {...pages.bar} />
+      </>
+    );
+  }
+  const text = (count: number) => renderToStaticMarkup(<List count={count} />).replace(/<[^>]+>/g, '');
+  expect(text(0)).toContain('Showing 0 of 0 pujas · Page 1 of 1');
+  expect(text(3)).toContain('Showing 1–3 of 3 pujas · Page 1 of 1');
+  expect(text(25)).toContain('rows:10');
+  expect(text(25)).toContain('Showing 1–10 of 25 pujas · Page 1 of 3');
 });
