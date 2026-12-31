@@ -12,7 +12,7 @@ export interface PageResult<T> {
   hasMore: boolean;
 }
 
-interface PaginationProps {
+export interface PaginationProps {
   page: number;
   totalPages: number;
   total: number;
@@ -39,6 +39,7 @@ function getPageNumbers(current: number, totalPages: number): (number | 'ellipsi
   return out;
 }
 
+/** The bar under a table. Show it always, also under an empty table. In a `flex flex-col` box it stays at the bottom. */
 export function Pagination({
   page,
   totalPages,
@@ -83,19 +84,13 @@ export function Pagination({
   };
 
   return (
-    <div className="px-4 py-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 bg-white">
+    <div className="mt-auto px-4 py-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 bg-white">
       <div className="flex flex-wrap items-center gap-3">
         <span>
-          {total === 0 ? (
-            `0 ${label}`
-          ) : (
-            <>
-              Showing <strong className="text-slate-900">{startIdx}–{endIdx}</strong> of{' '}
-              <strong className="text-slate-900">{total}</strong> {label} · Page{' '}
-              <strong className="text-slate-900">{page}</strong> of{' '}
-              <strong className="text-slate-900">{safeTotalPages}</strong>
-            </>
-          )}
+          Showing <strong className="text-slate-900">{total === 0 ? 0 : `${startIdx}–${endIdx}`}</strong> of{' '}
+          <strong className="text-slate-900">{total}</strong> {label} · Page{' '}
+          <strong className="text-slate-900">{page}</strong> of{' '}
+          <strong className="text-slate-900">{safeTotalPages}</strong>
         </span>
 
         <label className="flex items-center gap-1.5 text-slate-600">
