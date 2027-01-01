@@ -45,7 +45,7 @@ npm run check
 npm run build
 ```
 
-To release, raise the version with `npm version 0.3.2 --no-git-tag-version`, add a line to `CHANGELOG.md` and push to `main`. Then push a tag with the same number, and GitHub Actions tests and publishes it:
+To release, raise the version with `npm version 0.3.2 --no-git-tag-version`, add a line to `CHANGELOG.md` and push to `main`. Then push a tag with the same number, and GitHub Actions tests and publishes it to npm and GitHub Packages:
 
 ```
 git tag v0.3.2
