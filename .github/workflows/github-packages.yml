@@ -1,0 +1,45 @@
+name: Publish to GitHub Packages
+# Runs when a version tag such as v0.5.1 is pushed, next to the npm publish.
+# GitHub only accepts names that start with the owner, so the name changes here.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm pkg set name=@1rn19cs003/vidhi-admin-core
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: github-package
+          path: '*.tgz'
+          if-no-files-found: error
+  # Only this job can publish, and it runs none of the package's own code.
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-package
+      - run: npm publish ./*.tgz --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
